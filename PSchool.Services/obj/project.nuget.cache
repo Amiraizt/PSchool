@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "2x1MagMoOhc=",
+  "dgSpecHash": "GybF8et5i3g=",
   "success": true,
-  "projectFilePath": "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Services\\PSchool.Application.csproj",
+  "projectFilePath": "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Services\\PSchool.Application.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\AMIRA\\.nuget\\packages\\automapper\\15.1.0\\automapper.15.1.0.nupkg.sha512",
     "C:\\Users\\AMIRA\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",

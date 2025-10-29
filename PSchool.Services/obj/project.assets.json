@@ -2550,11 +2550,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Services\\PSchool.Application.csproj",
+      "projectUniqueName": "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Services\\PSchool.Application.csproj",
       "projectName": "PSchool.Application",
-      "projectPath": "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Services\\PSchool.Application.csproj",
+      "projectPath": "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Services\\PSchool.Application.csproj",
       "packagesPath": "C:\\Users\\AMIRA\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Services\\obj\\",
+      "outputPath": "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Services\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -2576,8 +2576,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Core\\PSchool.Core.csproj": {
-              "projectPath": "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Core\\PSchool.Core.csproj"
+            "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Core\\PSchool.Core.csproj": {
+              "projectPath": "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Core\\PSchool.Core.csproj"
             }
           }
         }

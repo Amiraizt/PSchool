@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PSchool.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d70359b0d5637d5afbca59fb7ec32c935c547e3b")]
 [assembly: System.Reflection.AssemblyProductAttribute("PSchool.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PSchool.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

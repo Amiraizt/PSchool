@@ -50,8 +50,7 @@
     protected override async Task OnInitializedAsync()
     {
         parents = await ParentService.GetParentsAsync();
-        if (parents.Count == 0)
-            await AlertService.ShowError("error", "error");
+        
 
     }
     private async Task  Delete(int id)

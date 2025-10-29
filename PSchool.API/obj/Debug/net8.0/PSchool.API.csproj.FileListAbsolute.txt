@@ -170,3 +170,4 @@ C:\Users\AMIRA\source\repos\PSchool\PSchool.API\obj\Debug\net8.0\ref\PSchool.API
 C:\Users\AMIRA\source\repos\PSchool\PSchool.API\bin\Debug\net8.0\AutoMapper.dll
 C:\Users\AMIRA\source\repos\PSchool\PSchool.API\bin\Debug\net8.0\PSchool.Application.dll
 C:\Users\AMIRA\source\repos\PSchool\PSchool.API\bin\Debug\net8.0\PSchool.Application.pdb
+C:\Users\AMIRA\Source\Repos\PSchool\PSchool.API\obj\Debug\net8.0\PSchool.API.sourcelink.json

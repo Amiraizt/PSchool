@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Web\\PSchool.Web.csproj": {}
+    "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Web\\PSchool.Web.csproj": {}
   },
   "projects": {
-    "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Web\\PSchool.Web.csproj": {
+    "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Web\\PSchool.Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Web\\PSchool.Web.csproj",
+        "projectUniqueName": "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Web\\PSchool.Web.csproj",
         "projectName": "PSchool.Web",
-        "projectPath": "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Web\\PSchool.Web.csproj",
+        "projectPath": "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Web\\PSchool.Web.csproj",
         "packagesPath": "C:\\Users\\AMIRA\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\AMIRA\\source\\repos\\PSchool\\PSchool.Web\\obj\\",
+        "outputPath": "C:\\Users\\AMIRA\\Source\\Repos\\PSchool\\PSchool.Web\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

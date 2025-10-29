@@ -12,3 +12,4 @@ C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\refint\PSchool
 C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.pdb
 C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.genruntimeconfig.cache
 C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\ref\PSchool.Core.dll
+C:\Users\AMIRA\Source\Repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.sourcelink.json
