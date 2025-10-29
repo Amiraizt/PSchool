@@ -1,0 +1,14 @@
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\bin\Debug\net8.0\PSchool.Core.deps.json
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\bin\Debug\net8.0\PSchool.Core.runtimeconfig.json
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\bin\Debug\net8.0\PSchool.Core.dll
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\bin\Debug\net8.0\PSchool.Core.pdb
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.csproj.AssemblyReference.cache
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.AssemblyInfoInputs.cache
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.AssemblyInfo.cs
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.csproj.CoreCompileInputs.cache
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.dll
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\refint\PSchool.Core.dll
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.pdb
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\PSchool.Core.genruntimeconfig.cache
+C:\Users\AMIRA\source\repos\PSchool\PSchool.Core\obj\Debug\net8.0\ref\PSchool.Core.dll

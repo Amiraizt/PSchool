@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "PSchool.API\\PSchool.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "PSchool.Web\\PSchool.Web.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

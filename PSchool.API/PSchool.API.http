@@ -1,0 +1,6 @@
+@PSchool.API_HostAddress = http://localhost:5015
+
+GET {{PSchool.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

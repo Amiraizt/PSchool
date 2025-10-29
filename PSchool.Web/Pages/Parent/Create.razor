@@ -1,0 +1,95 @@
+﻿@page "/create-parent"
+@using PSchool.Web.Common
+@using PSchool.Web.Models.Parent
+@using PSchool.Web.Services
+@inject HttpClient Http
+@inject ParentService ParentService
+@inject AlertService AlertService
+@inject NavigationManager NavManager
+
+<h3>Create parent</h3>
+
+<EditForm Model="@parent" OnValidSubmit="@HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <div class="col-md-6 mb-3 row">
+        <div class="col-md-6 mb-6">
+            <label>Email</label>
+            <InputText @bind-Value="parent.Email" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-6">
+            <label>Username</label>
+            <InputText @bind-Value="parent.Username" class="form-control" />
+        </div>
+    </div>
+    <div class="col-md-6 mb-3 row">
+
+        <div class="col-md-6 mb-6">
+            <label>First Name</label>
+            <InputText @bind-Value="parent.FirstName" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-6">
+            <label>Last Name</label>
+            <InputText @bind-Value="parent.LastName" class="form-control" />
+        </div>
+    </div>
+    <div class="col-md-6 mb-3 row">
+
+        <div class="col-md-6 mb-6">
+            <label>Home Address</label>
+            <InputText @bind-Value="parent.HomeAddress" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-6">
+            <label>Home Phone</label>
+            <InputText @bind-Value="parent.HomePhone" class="form-control" />
+        </div>
+    </div>
+    <div class="col-md-6 mb-3 row">
+
+        <div class="col-md-6 mb-6">
+            <label>Work Phone</label>
+            <InputText @bind-Value="parent.WorkPhone" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-6">
+            <label>Work Address</label>
+            <InputText @bind-Value="parent.WorkAddress" class="form-control" />
+        </div>
+    </div>
+    <div class="col-md-6 mb-3 row">
+
+        <div class="col-md-6 mb-6">
+            <label>Children</label>
+            <InputNumber @bind-Value="parent.Children" class="form-control" />
+        </div>
+    </div>
+    <div class="row">
+
+        <button class="col-md-6 mb-6 btn btn-primary" type="submit">Submit</button>
+    </div>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(Message))
+{
+    <div class="alert alert-info mt-3">@Message</div>
+}
+
+@code {
+    private CreateParentModel parent = new();
+    private string Message;
+
+    private async Task HandleValidSubmit()
+    {
+        var response = await ParentService.CreateParentAsync(parent);
+        if (response.Success)
+            await AlertService.ShowSuccess("Success", response?.Message);
+        else
+            await AlertService.ShowError("Error", response?.Message);
+
+        await Task.Delay(1000);
+        NavManager.NavigateTo("/parents");
+    }
+}

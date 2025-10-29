@@ -1,0 +1,125 @@
+﻿@page "/edit-student/{id:int}"
+@inject StudentService StudentService
+@inject ParentService ParentService
+@inject AlertService AlertService
+@inject NavigationManager NavManager
+@using PSchool.Models.Student
+@using PSchool.Web.Common
+@using PSchool.Web.Models
+@using PSchool.Web.Models.Parent
+@using PSchool.Web.Services
+
+<h3>Create New Student</h3>
+
+@if (isLoading)
+{
+    <p><em>Loading parent lookup list...</em></p>
+}
+else if (parentLookup == null)
+{
+    <div class="alert alert-danger">Cannot load form. Failed to retrieve the list of Parents.</div>
+}
+else
+{
+    <EditForm Model="@studentModel" OnValidSubmit="HandleValidSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+
+
+        <div class="col-md-6 mb-3 row">
+            <div class="col-md-6 mb-3">
+                <label>First Name</label>
+                <InputText @bind-Value="studentModel.FirstName" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Last Name</label>
+                <InputText @bind-Value="studentModel.LastName" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-6 mb-3 row">
+            <div class="col-md-6 mb-3">
+                <label>userName</label>
+                <InputText @bind-Value="studentModel.Username" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <InputText @bind-Value="studentModel.Email" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-6 mb-3 row">
+            <div class="col-md-6 mb-3">
+                <label for="parent">Select Parent</label>
+                <InputSelect id="parent" @bind-Value="studentModel.ParentId" class="form-select">
+                    <option value="0">-- Select a Parent --</option>
+                    @foreach (var parent in parentLookup)
+                    {
+                        <option value="@parent.Id">@parent.FullName</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="@(() => studentModel.ParentId)" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Grade</label>
+                <InputNumber @bind-Value="studentModel.Grade" class="form-control" />
+                <ValidationMessage For="@(() => studentModel.Grade)" />
+            </div>
+        </div>
+        <div class="col-md-6 mb-3 row">
+            <div class="col-md-6 mb-3">
+                <label>Siblings</label>
+                <InputNumber @bind-Value="studentModel.Siblings" class="form-control" />
+            </div>
+
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Create Student</button>
+    </EditForm>
+}
+
+@code {
+    private StudentModel studentModel = new StudentModel();
+    private List<ParentLookupData>? parentLookup;
+    private bool isLoading = true;
+    [Parameter]
+    public int id { get; set; }
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadParentLookup();
+    }
+
+    private async Task LoadParentLookup()
+    {
+        isLoading = true;
+
+        var response = await ParentService.GetParentLookupAsync();
+
+        if (response.Success && response.Data != null)
+        {
+
+            parentLookup = response.Data;
+            studentModel =  await StudentService.GetStudentByIdAsync(id);
+
+
+        }
+        else
+        {
+            parentLookup = null;
+            await AlertService.HandleResponse(response);
+        }
+        isLoading = false;
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        var response = await StudentService.UpdateStudentAsync(studentModel);
+
+        await AlertService.HandleResponse(response);
+
+        if (response.Success)
+        {
+            await Task.Delay(1000);
+            NavManager.NavigateTo("/students");
+        }
+    }
+}

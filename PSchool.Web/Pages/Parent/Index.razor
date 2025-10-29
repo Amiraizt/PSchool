@@ -1,0 +1,89 @@
+﻿@page "/Parents"
+@using PSchool.Web.Common
+@using PSchool.Web.Models.Parent
+@using System.Web
+@using PSchool.Web.Services
+@inject ParentService ParentService
+@inject AlertService AlertService
+@inject NavigationManager NavManager
+
+<h3>Parents</h3>
+<a class="btn btn-primary mb-3" href="/create-parent"> New Parent</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>FullName</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Home Number</th>
+            <th>Home Address</th>
+            <th>Work Address</th>
+            <th>Children</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var parent in parents)
+        {
+            <tr>
+                <td>@parent.FirstName  @parent.LastName</td>
+                <td>@parent.Email</td>
+                <td>@parent.WorkPhone</td>
+                <td>@parent.HomePhone</td>
+                <td>@parent.HomeAddress</td>
+                <td>@parent.WorkAddress</td>
+                <td>@parent.Children</td>
+                <td>
+                    <button class="btn btn-info btn-sm" @onclick="() => NavigateToEdit(parent.Id)" >Edit</button>
+                    <button class="btn btn-danger btn-sm">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@code {
+    private List<ParentModel> parents;
+    private void NavigateToEdit(int id)
+    {
+        NavManager.NavigateTo($"/edit-parent/{id}");
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        parents = await ParentService.GetParentsAsync();
+        if (parents.Count == 0)
+            await AlertService.ShowError("error", "error");
+
+    }
+    private async Task  Delete(int id)
+    {
+        var result = await ParentService.DeleteParentAsync(id);
+
+        bool confirmed = await AlertService.ShowConfirm(
+            title: "Are you sure?",
+            text: $"You are about to delete Parent This action cannot be undone.",
+            confirmButtonText: "Yes, Delete!"
+        );
+
+        if (confirmed)
+        {
+            try
+            {
+                var response = await ParentService.DeleteParentAsync(id); 
+
+                await AlertService.HandleResponse(response);
+
+                if (response.Success)
+                {
+                    parents = await ParentService.GetParentsAsync();
+                    if (parents.Count == 0)
+                        await AlertService.ShowError("error", "error");
+                }
+            }
+            catch (Exception ex)
+            {
+                await AlertService.ShowError("Fatal Error", $"Delete failed due to an unexpected issue: {ex.Message}");
+            }
+        }
+    }
+   
+}

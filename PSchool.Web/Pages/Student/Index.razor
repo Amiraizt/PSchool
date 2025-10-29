@@ -1,0 +1,147 @@
+﻿@page "/students"
+@using PSchool.Models.Student
+@using PSchool.Web.Common 
+@using PSchool.Web.Models.Parent
+@using PSchool.Web.Services
+@inject StudentService StudentService
+@inject ParentService ParentService
+@inject AlertService AlertService
+@inject NavigationManager NavManager
+
+<h3>Students</h3>
+<a class="btn btn-primary mb-3" href="/create-student"> New Student</a>
+<div class="row mb-3">
+    <div class="col-md-4">
+        <label for="parentFilter" class="form-label">Filter by Parent:</label>
+
+        <InputSelect id="parentFilter" @bind-Value="selectedParentId" class="form-select">
+            <option value="0">-- Show All Parents --</option>
+            @if (parentLookup != null)
+            {
+                @foreach (var parent in parentLookup)
+                {
+                    <option value="@parent.Id">@parent.FullName</option>
+                }
+            }
+        </InputSelect>
+
+        <button class="btn btn-secondary mt-2" @onclick="ApplyFilter">Apply Filter</button>
+    </div>
+</div>
+@if (students == null)
+{
+    <p><em>Loading students...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>FullName</th>
+                <th>Email</th>
+                <th>Grade</th>
+                <th>Parent</th>
+                <th>Siblings</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in students)
+            {
+                <tr>
+                    <td>@student.FirstName @student.LastName</td>
+                    <td>@student.Email</td>
+                    <td>@student.Grade</td>
+                    <td>@student.ParentName</td>
+                    <td>@student.Siblings</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" @onclick="() => NavigateToEdit(student.Id)">Edit</button>
+                        <button class="btn btn-danger btn-sm" @onclick="() => Delete(student.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
+@code {
+    private List<StudentModel>? students;
+    private int selectedParentId = 0;
+    private List<ParentLookupData>? parentLookup;
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStudents();
+        await LoadParentLookup();
+    }
+
+    private async Task LoadStudents()
+    {
+        var response = await StudentService.GetStudentsAsync(selectedParentId);
+
+        if (response.Success && response.Data != null)
+        {
+            students = response.Data;
+        }
+        else
+        {
+            await AlertService.HandleResponse(response);
+            students = new();
+        }
+    }
+
+    private void NavigateToEdit(int id)
+    {
+        NavManager.NavigateTo($"/edit-student/{id}");
+    }
+    private async Task LoadParentLookup()
+    {
+        var response = await ParentService.GetParentLookupAsync();
+        if (response.Success && response.Data != null)
+        {
+            parentLookup = response.Data;
+        }
+        else
+        {
+            await AlertService.HandleResponse(response);
+        }
+    }
+    private async Task OnParentChanged(ChangeEventArgs e)
+    {
+        selectedParentId = int.Parse(e.Value.ToString());
+        await LoadStudents();
+    }
+
+    private async Task ApplyFilter()
+    {
+        await LoadStudents();
+    }
+    private async Task Delete(int id)
+    {
+
+        bool confirmed = await AlertService.ShowConfirm(
+            title: "Are you sure?",
+            text: $"You are about to delete Parent This action cannot be undone.",
+            confirmButtonText: "Yes, Delete!"
+        );
+
+        if (confirmed)
+        {
+            try
+            {
+                var response = await StudentService.DeleteStudentAsync(id);
+
+                await AlertService.HandleResponse(response);
+
+                if (response.Success)
+                {
+                    await LoadStudents();
+                }
+            }
+            catch (Exception ex)
+            {
+                await AlertService.ShowError("Fatal Error", $"Delete failed due to an unexpected issue: {ex.Message}");
+            }
+        }
+    }
+}
